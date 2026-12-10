@@ -20,3 +20,7 @@ __pycache__/
 *.db-*
 *.sqlite-*
 *.sqlite3-*
+
+# Locally supplied ticket data and derived evaluation inputs
+data/local/
+evaluation/local/

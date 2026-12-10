@@ -60,3 +60,7 @@ Use the existing **VPN sign-in times out** ticket in `data/sample_tickets.json` 
 1. Pass `SYN-001` to `classify_ticket(ticket)`. **Expected output:** `TicketAnalysis.error_codes` contains the exact string `VPN-408`, and `known_impact` records that the requester cannot reach internal tools from home. The ticket leaves the wider scope of the impact unknown.
 2. Pass the same `TicketAnalysis` to `assign_priority(analysis)` and `retrieve_evidence(ticket, analysis)`. **Expected retrieval output:** a ranked result referencing resolved ticket `SYN-005`, with the excerpt “A remote worker saw VPN-408 after approving MFA.” and a match reason citing the exact `VPN-408` code and the timing after MFA approval.
 3. Pass the ticket, analysis, priority result, and ranked evidence to `render_analyst_dashboard(ticket, analysis, priority, evidence)`. **Expected dashboard output:** the review area shows the suggested next step alongside the `SYN-005` reference, excerpt, and match reason. The analyst can record feedback or an outcome below the review.
+
+## Build milestones
+
+The [workflow checks](docs/acceptance.md) define an evidence-backed VPN example, a clarification case and an example from the supplied dataset. The [evaluation plan](evaluation/README.md) keeps unseen inputs independent of searchable cases.
