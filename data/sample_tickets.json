@@ -1,0 +1,41 @@
+{
+  "notice": "All tickets in this dataset are synthetic. They describe fictional incidents for development and testing.",
+  "tickets": [
+    {
+      "ticket_id": "SYN-001",
+      "title": "VPN sign-in times out",
+      "description": "The VPN client times out after MFA approval and shows VPN-408. Internet access works, but the requester cannot reach internal tools from home.",
+      "created_at": "2026-12-08T08:30:00Z",
+      "status": "Open"
+    },
+    {
+      "ticket_id": "SYN-002",
+      "title": "Access denied in the inventory portal",
+      "description": "A new team member can sign in to the inventory portal but sees Access denied on the stock report page. Teammates can still open the report.",
+      "created_at": "2026-12-08T09:05:00Z",
+      "status": "Open"
+    },
+    {
+      "ticket_id": "SYN-003",
+      "title": "Shared mailbox stopped receiving email",
+      "description": "New messages sent to the shared support mailbox do not appear in its inbox. Personal mailboxes still receive messages.",
+      "created_at": "2026-12-08T10:15:00Z",
+      "status": "Open"
+    },
+    {
+      "ticket_id": "SYN-004",
+      "title": "It stopped working",
+      "description": "Something I use for work stopped opening this morning. Please help.",
+      "created_at": "2026-12-08T11:20:00Z",
+      "status": "Open"
+    },
+    {
+      "ticket_id": "SYN-005",
+      "title": "Historical case: VPN sign-in timed out",
+      "description": "A remote worker saw VPN-408 after approving MFA. The client still used a retired gateway profile after a VPN migration.",
+      "created_at": "2026-11-18T14:05:00Z",
+      "status": "Resolved",
+      "resolution_notes": "Support provisioned the current managed VPN profile. The requester confirmed they could connect and open internal tools."
+    }
+  ]
+}
