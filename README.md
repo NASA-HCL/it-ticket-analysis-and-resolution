@@ -84,3 +84,9 @@ SQLite defaults to data/local/tickets.sqlite3. Set TICKET_DB_PATH to choose anot
 Run the checks with the project environment active.
 
     python -m unittest discover -s tests -v
+
+## Synthetic database
+
+Build an eight-table SQLite demo with three evidence-backed recommendations, a fallback case and paired manual and assisted timing examples. See the [schema, setup and worked query](data/synthetic/README.md).
+
+    python scripts/create_demo_db.py data/local/demo.sqlite3
