@@ -1,6 +1,6 @@
 # IT Ticket Analysis and Resolution Assistant
 
-This is the shared Python starter for the HCLTech hackathon project. The Streamlit page displays synthetic support tickets so everyone can verify their local setup. It needs no credentials or external services.
+This is the shared Python starter for the HCLTech hackathon project. The Streamlit app captures incoming reports in SQLite and displays synthetic cases for development. It needs no credentials or external services.
 
 ## Set up Python 3.11
 
@@ -37,14 +37,14 @@ Open the local URL shown by Streamlit, usually `http://localhost:8501`. You shou
 
 ## Shared files
 
-- `app.py` loads and displays the synthetic sample tickets.
+- `app.py` provides the live intake form, saved reports and synthetic sample tickets.
 - `ticket_assistant/models.py` defines the shared ticket input and analysis models.
 - `data/sample_tickets.json` contains fictional ticket data for local development.
 - `.env.example` lists settings for future LLM integration.
 
 ## Team Development
 
-Start each feature branch from the shared starter once it is available to the team. The entry points below are stubs for feature development. The running Streamlit page still displays the synthetic sample tickets.
+Start each feature branch from the shared starter once it is available to the team. Ticket intake is implemented. Classification, priority, retrieval and analyst review have starter interfaces for subsequent milestones.
 
 | Owner | Files | Recommended branch |
 | --- | --- | --- |
@@ -64,3 +64,23 @@ Use the existing **VPN sign-in times out** ticket in `data/sample_tickets.json` 
 ## Build milestones
 
 The [workflow checks](docs/acceptance.md) define an evidence-backed VPN example, a clarification case and an example from the supplied dataset. The [evaluation plan](evaluation/README.md) keeps unseen inputs independent of searchable cases.
+
+## Try the intake milestone
+
+From the repository root, launch Streamlit using the setup instructions above. Open **Ticket intake**, enter a title and description and choose **Save ticket**. Expand the report in **Saved tickets**, refresh the page and reopen it. The same ticket ID, original wording and UTC creation time should appear. The **Sample tickets** tab retains the fictional examples.
+
+For a concrete walkthrough, adapt the Windows 10 sign-in case IT-0030 from the supplied sample. Enter “Windows 10 Pro hangs during sign-in” and describe the reboot already attempted. The app gives this incoming report its own TKT identifier. IT-0030 remains the reference to the historical support reply. Later analysis can use both IDs to explain a match.
+
+SQLite defaults to data/local/tickets.sqlite3. Set TICKET_DB_PATH to choose another file. This milestone is intended for a local single-team demo. The saved time starts the ticket clock. Recommendation and verified resolution events belong to later milestones.
+
+| Folder | Contents |
+| --- | --- |
+| ticket_assistant/ | Shared models, working intake and the starter interfaces for classification, priority, retrieval and review |
+| scripts/ and data/ | Reproducible sample selection, data provenance and synthetic fixtures; see the [data guide](data/README.md) |
+| evaluation/ | Held-out inputs, source labels and the evaluation plan |
+| docs/ | Expected analyst behavior and acceptance examples |
+| tests/ | Intake persistence and Streamlit submission checks |
+
+Run the checks with the project environment active.
+
+    python -m unittest discover -s tests -v
